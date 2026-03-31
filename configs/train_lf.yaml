@@ -1,0 +1,81 @@
+train_dataset:
+  dataset:
+    name: lf-folder
+    args:
+      root_path: 
+      grid_v: 5
+      grid_u: 5
+      repeat: 200
+  wrapper:
+    name: sr-implicit-downsampled-lf
+    args:
+      inp_size: 32
+      scale_min: 
+      scale_max: 
+      augment: true
+
+  batch_size: 16
+
+val_dataset:
+  dataset:
+    name: lf-folder
+    args:
+      root_path: 
+      grid_u: 5
+      grid_v: 5
+  wrapper:
+    name: sr-implicit-downsampled-lf
+    args:
+      scale_min: 
+      scale_max: 
+  batch_size: 1
+
+model:
+  name: sronet
+  args:
+    encoder_spec:
+      args:
+        n_resblocks: 16
+        n_feats: 48
+        res_scale: 0.1
+        scale: 1
+        no_upsampling: true
+        n_colors: 405
+    width: 96
+    blocks: 16
+    sa_blocks: 2
+    n_views: 81
+    sa_hidden_channels: 12
+    epi_blocks: 2
+    epi_hidden_channels: 16
+
+optimizer:
+  name: adam
+  args:
+    #lr: 1.0e-5
+    lr: 2.0e-4
+    weight_decay: 1.0e-6
+
+loss:
+  l1_weight: 0.7
+  ssim_weight: 0.3
+  epi_weight: 0.1
+
+epoch_max:
+warmup_step_lr:
+  multiplier: 1
+  total_epoch: 10
+epoch_val: 1
+epoch_save: 1
+
+data_norm:
+  inp:
+    sub: [0.5]
+    div: [0.5]
+  gt:
+    sub: [0.5]
+    div: [0.5]
+
+
+eval_bsize: 512
+eval_type: benchmark-4
