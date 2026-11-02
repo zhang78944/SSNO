@@ -1,6 +1,6 @@
 # State-Space Neural Operator for Arbitrary-Scale Light Field Super-Resolution
 
-Official anonymous implementation of the paper **"State-Space Neural Operator for Arbitrary-Scale Light Field Super-Resolution"** submitted to **ACMMM 2026**.
+Official anonymous implementation of the paper **"State-Space Neural Operator for Arbitrary-Scale Light Field Super-Resolution"** .
 
 ---
 
@@ -30,10 +30,7 @@ To evaluate the model performance on standard benchmarks:
 ```bash
 
 📝 Anonymous Review Note
-This repository is provided solely for the Double-Blind Review process of ACMMM 2026.
-
 Identity Protection: To comply with anonymity requirements, all author information, institutional affiliations, and specific local file paths have been strictly removed.
 
 Full Release: The complete codebase, including optimized pre-trained weights and detailed reproduction guides, will be made publicly available upon paper acceptance.
 
-© Anonymous Authors, ACMMM 2026 Submission.
